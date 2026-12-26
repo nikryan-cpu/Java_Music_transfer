@@ -1,86 +1,43 @@
-# 🎵 Java Music Transfer
-[![Java](https://img.shields.io/badge/Java-21-orange.svg)](https://www.oracle.com/java/)
-[![GitHub Stars](https://img.shields.io/github/stars/nikryan-cpu/Java_Music_transfer?style=social)](https://github.com/nikryan-cpu/Java_Music_transfer/stargazers)
-## Educational project in Java and Web
-### 🔥About
-**Effortlessly migrate your music universe** from Yandex Music to Spotify with this elegant web platform. Powered by the **Spotify API** and a custom **Yandex Music parser**, platform ensures your playlists and tracks transition seamlessly between platforms while preserving metadata and order.
+# Music Transfer
 
+A web application for transferring playlists from Yandex Music to Spotify. The backend reads the source playlist, searches Spotify for matching tracks and adds the matches to a playlist in the user's account.
 
-![image_2025-02-09_19-34-34 (2)](https://github.com/user-attachments/assets/f3051e4f-6a2e-4372-8962-3aa593ae29f2)
-![image_2025-02-09_20-09-37](https://github.com/user-attachments/assets/3ec2b02b-6dbb-4788-a352-9fc810d00d50)
-![image (1)](https://github.com/user-attachments/assets/87318d9e-d352-432e-8e4a-97ff50d7e099)
+## My role
 
+I led a team of four and worked on the Java backend. My contributions included the [playlist parser](transfer/src/main/java/com/spotify_app/transfer/parser/YmParser.java) and the [Spring controller](transfer/src/main/java/com/spotify_app/transfer/controller/SpotifyController.java) that handles Spotify requests.
 
+## Interface
 
-## 🛠 Tech Stack
-| Component       | Technologies                                                                 |
-|-----------------|-----------------------------------------------------------------------------|
-| **Backend**     | Java, Spring Framework, RestAPI                                           |
-| **Frontend**    | React.js                                        |
-| **APIs**        | [Spotify Web API](https://developer.spotify.com/documentation/web-api), Custom Yandex Music Parser |
-| **Auth**        | OAuth 2.0 (Spotify)                                             |     
+![Music Transfer interface 1](https://github.com/user-attachments/assets/f3051e4f-6a2e-4372-8962-3aa593ae29f2)
 
-## 🚀 Fast Start
+![Music Transfer interface 2](https://github.com/user-attachments/assets/3ec2b02b-6dbb-4788-a352-9fc810d00d50)
 
-### Spotify Developer Setup
+![Music Transfer interface 3](https://github.com/user-attachments/assets/87318d9e-d352-432e-8e4a-97ff50d7e099)
 
-• Go to Spotify Developer Dashboard:
-```
-https://developer.spotify.com
-```
-• Log in with your Spotify account.
+## Running locally
 
-• Click Create App in the dashboard.
+The project uses Java 21, Spring Boot, the Maven wrapper, React and Vite. The backend serves the compiled frontend on port 8080.
 
-• Enter any app name and description.
+1. Register an application in the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard). Set a permitted callback URI that matches `redirect.server.ip` in the [Spring configuration](transfer/src/main/resources/application.properties). The original project uses a local callback at `/api/callback`. Check the [current redirect URI requirements](https://developer.spotify.com/documentation/web-api/concepts/redirect_uri) before signing in.
+2. Set `SPOTIFY_CLIENT_ID` and `SPOTIFY_CLIENT_SECRET` in the environment of the Java process or your IDE's run configuration. See [.env.example](.env.example) for the names. Spring reads the environment directly. Keep the secret out of the frontend, tracked files and screenshots.
+3. From the repository root, rebuild the frontend if you have changed it.
 
-• Under Redirect URIs, add: 
-```
-http://localhost:8080/api/callback
-```
-• Select Web API and click Save.
-
-#### Get API Credentials
-
-• In the app's Settings, copy the Client ID and Client Secret.
-
-• Paste these credentials into the application.properties file located at:
-transfer/src/main/resources/application.properties.
-
-
-### Backend Setup
-
-• Clone the Repository
-```
-git clone https://github.com/nikryan-cpu/Java_Music_transfer.git
+```sh
+cd transfer/frontend
+npm ci
+npm run build
+cd ../..
 ```
 
-• Open a terminal and navigate to the transfer folder
+4. Start the backend from the repository root.
 
-• Build and run the Spring Boot application:
-```
-mvnw.cmd clean install
-mvnw.cmd spring-boot:run
-```
-
-### Frontend Setup
-
-• Open a second terminal and navigate to the frontend folder:
-```
-cd Java_Music_transfer/transfer/frontend
+```sh
+cd transfer
+sh mvnw spring-boot:run
 ```
 
-• Install dependencies
-```
-npm install
-```
-• Start the server:
-```
-npm run dev
-```
+On Windows use `mvnw.cmd spring-boot:run` in the `transfer` directory. Open [the local application](http://localhost:8080). For development, `npm run dev` in `transfer/frontend` starts Vite on port 5173 and proxies `/api` to the backend.
 
-### Access the Platform
-• Open your browser and go to:
-```
-http://localhost:8080
-```
+## Limitations
+
+This is a university team project. Track matching depends on catalogue availability and metadata. Changes to the source website or Spotify's application policies can affect the transfer.
