@@ -1,0 +1,8 @@
+.idea/
+*.iml
+.env
+.env.*
+!.env.example
+**/application-local.properties
+**/target/
+**/node_modules/
